@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AvaPulse — Avalanche C-Chain &amp; Validator Health Monitor</title>
+<meta name="description" content="Live Avalanche mainnet health: C-Chain throughput, gas, validator stake concentration, uptime and expiry — read directly from public Avalanche RPC, no API key.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>🔺 AvaPulse</h1>
+  <p class="tagline">Avalanche mainnet health, live from public RPC — C-Chain throughput &amp; gas,
+  validator stake concentration, uptime, and expiry risk. No API key, no backend, no fabricated numbers.</p>
+  <p id="status" class="status">Loading live data…</p>
+</header>
+
+<main>
+  <section>
+    <h2>C-Chain</h2>
+    <div class="grid" id="cchain-cards"></div>
+    <div class="panel">
+      <h3>Transactions per block (sampled window)</h3>
+      <div id="tx-chart" class="chart" aria-label="Bar chart of transactions per sampled block"></div>
+      <p class="note" id="window-note"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Primary Network validators</h2>
+    <div class="grid" id="validator-cards"></div>
+    <div class="panel">
+      <h3>Top validators by stake</h3>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Node</th><th>Stake</th><th>Share</th><th>Uptime</th><th>Fee</th><th>Ends in</th><th>Connected</th></tr></thead>
+        <tbody id="top-validators"></tbody>
+      </table>
+      </div>
+      <p class="note">Stake share and the “&gt;⅓ stake” count use current validator weight from
+      <code>platform.getCurrentValidators</code>. The ⅓ threshold is the BFT-relevant bound:
+      the smallest set of validators whose combined stake exceeds one third of the total.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Method &amp; limitations</h2>
+    <ul>
+      <li>Data is read in your browser directly from the public Avalanche API
+        (<code>api.avax.network</code> C-Chain RPC + P-Chain platform API). Nothing is proxied or stored.</li>
+      <li>Throughput is sampled over the most recent blocks (see window note), not a 24h average.
+        Short-window TPS slightly overstates because the first sampled block's transactions predate the window.</li>
+      <li>Validator uptime/fee/expiry are as reported by the P-Chain API at load time; auto-refresh every 60s.
+        If a refresh fails, the last good data stays on screen labelled stale — numbers are never invented.</li>
+      <li>Only the Primary Network validator set is shown; Avalanche L1 (subnet) validators are a planned milestone.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Open source (MIT). Built for the Avalanche ecosystem — Team1 Mini Grants application in progress.</p>
+</footer>
+
+<script src="lib.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
